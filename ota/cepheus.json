@@ -1,5 +1,20 @@
 [
   {
+    "datetime": 1797068263,
+    "type": "unofficial",
+    "version": "24.0",
+    "files": [
+      {
+        "filename": "lineage-24.0-20261212-UNOFFICIAL-cepheus.zip",
+        "sha256": "81bcf1d21e335638cad8f1bd3cc96c20139be23d8b4e4aa139b6a3b36f39907e",
+        "size": 1433979038,
+        "url": "https://github.com/sonseh/xiaomi-mi9-cepheus-lineage/releases/download/24.0-20261212/lineage-24.0-20261212-UNOFFICIAL-cepheus.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37
+      }
+    ]
+  },
+  {
     "datetime": 1796961094,
     "type": "unofficial",
     "version": "24.0",
