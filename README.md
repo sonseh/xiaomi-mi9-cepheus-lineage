@@ -1,4 +1,187 @@
-# 샤오미 Mi 9 (cepheus) LineageOS 24.0
+# Xiaomi Mi 9 (cepheus) LineageOS 24.0
+
+**English** | [한국어](#한국어-안내)
+
+An **unofficial LineageOS 24.0 (Android 17)** build for the Xiaomi Mi 9 (cepheus). The build files are in this repository's **Releases**.
+
+Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Calls and mobile data are not confirmed yet.**
+
+LineageOS has never published official builds for the Mi 9. The Mi 9 is not in the official build list or the wiki. The LineageOS GitHub does have Mi 9 device trees, and a lineage-24.0 (Android 17) branch appeared in December 2026. From 24.0-20261211 on, this build uses the following official trees as they are and adds only a few things on top (see "Additions on top of the official 24.0 trees" below).
+
+- The Mi 9 device tree and the sm8150 common tree on the LineageOS GitHub (lineage-24.0)
+- The kernel (lineage-24.0)
+- The vendor files from TheMuppets (lineage-24.0)
+
+Up to 24.0-20261206, the lineage-23.2 device trees were adapted to Android 17 by hand.
+
+## Google apps are not included
+
+This build has no Google apps, the Play Store included. This is the same as official LineageOS. If you need Google apps, install an Android 17 GApps package separately right after installing the ROM, **before the first boot**. See "Installing Google apps (optional)" below.
+
+## Before you install
+
+- **The bootloader must be unlocked.** This repository does not cover unlocking.
+- **A first install erases all data on the phone, internal storage included.** Move your photos and other files off the phone first.
+- **MIUI 12.5 (Android 11) firmware is required.**
+  - The vendor files of this build come from `V12.5.1.0.RFAMIXM` (Global, Android 11).
+  - The ROM zip contains no firmware such as the modem or the bootloader. If you are on an older MIUI, update to MIUI 12.5 (Android 11) first.
+- You need recent Android SDK Platform-Tools (`adb`, `fastboot`) on the PC.
+- **On Windows you may need a separate fastboot driver.** In fastboot mode the Mi 9 shows up as USB ID `18D1:D00D`, which is not in the Google USB driver's list. In Device Manager, select the device, then Update driver → Browse my computer for drivers → Let me pick → Have Disk, point it at `android_winusb.inf` from the Google USB driver and choose **Android Bootloader Interface**. When `fastboot devices` lists the phone, it works.
+- This is an unofficial build signed with AOSP test-keys. You use it at your own risk.
+
+## First install
+
+Download these files from Releases:
+
+- `dtbo.img`, `vbmeta.img`, `recovery.img`: flashed once with fastboot
+- `lineage-24.0-<date>-UNOFFICIAL-cepheus.zip`: the ROM
+
+First check that the files match the SHA-256 values in the release notes.
+
+Steps:
+
+1. Power off the phone, hold **Volume down + Power** to enter fastboot mode, and connect the phone to the PC by USB.
+2. Run these on the PC, in order:
+   ```
+   fastboot flash dtbo dtbo.img
+   fastboot flash vbmeta vbmeta.img
+   fastboot flash recovery recovery.img
+   ```
+3. Boot to recovery right away. Run this on the PC:
+   ```
+   fastboot oem reboot-recovery
+   ```
+   - This device's bootloader answers OKAY to `fastboot reboot recovery` but does not actually reboot.
+   - To use the buttons instead, hold Power to switch the phone off, then hold **Volume up + Power** until the logo shows.
+   - Booting MIUI first can bring back the stock recovery.
+4. In recovery, run **Factory reset → Format data/factory reset**.
+5. Go back to the main screen, choose **Apply update → Apply from ADB**, and run this on the PC:
+   ```
+   adb sideload lineage-24.0-<date>-UNOFFICIAL-cepheus.zip
+   ```
+6. If you want Google apps, do "Installing Google apps (optional)" below at this point.
+7. Tap **Reboot system now**. The first boot takes a few minutes.
+
+## Installing Google apps (optional)
+
+After you sideload the ROM and before you reboot, install them as follows.
+
+1. In recovery, tap **Advanced → Reboot to recovery** to open recovery again.
+2. Choose **Apply update → Apply from ADB**.
+3. Sideload the MindTheGapps arm64 package for Android 17 from the PC. Get the package from https://github.com/MindTheGapps/17.0.0-arm64/releases.
+   ```
+   adb sideload MindTheGapps-17.0.0-arm64-<date>.zip
+   ```
+   If a "Signature verification failed" window appears, tap **Yes** to continue. It appears because the package is signed with a different key than this ROM.
+4. Tap **Reboot system now**.
+
+GApps must go in before the first boot. If you booted once without GApps, you have to start again from Format data. This was tested with MindTheGapps `17.0.0-arm64-20261127_104311`, installed in this order. Google apps stay when you install a new build with the "Updating" methods below.
+
+## Updating
+
+Either way, your data and Google apps (MindTheGapps) stay. Unless the new release notes say otherwise, nothing needs to be flashed with fastboot again.
+
+### From the Updates menu in Settings (OTA)
+
+From 24.0-20261206 on you can update right on the phone. The phone's Updates menu (LineageOS Updater) reads [`ota/cepheus.json`](ota/cepheus.json) in this repository to find new builds.
+
+1. Refresh in **Settings → System → Updates**.
+2. When the new build shows up, tap **Download**. It is about 1.4 GB.
+3. When the download finishes, tap **Install**, then **OK** in the **Apply update** window. The phone reboots to recovery, installs the update and boots again.
+
+Updating from 24.0-20261206 to 24.0-20261211 this way kept the data and Google apps (MindTheGapps).
+
+- **On 24.0-20261204 and older, the Updates menu finds nothing.** These builds look at the official LineageOS servers, which have no Mi 9 builds. Install 24.0-20261206 or later by hand once, as described below.
+- You do not need to turn on **Update recovery** in the update settings. What it does when it is on was not tested.
+- The **Recent changes** button on the update screen opens the official LineageOS site, which shows a page saying there is no Mi 9. See this repository's Releases for the changes. The next build is planned to make this button open Releases.
+
+### Directly from recovery (adb sideload)
+
+1. Reboot the phone to recovery. If USB debugging is on in Developer options, you can also run `adb reboot sideload` on the PC. Recovery then opens ready for sideload.
+2. If you entered recovery with the buttons or the menu, choose **Apply update → Apply from ADB**.
+3. Run `adb sideload lineage-24.0-<date>-UNOFFICIAL-cepheus.zip` on the PC.
+4. Tap **Reboot system now**.
+
+Updating from 24.0-20261203 to 24.0-20261204, and from 24.0-20261204 to 24.0-20261206, this way kept the data and Google apps (MindTheGapps).
+
+## Other attached files
+
+- `boot.img`: the kernel and ramdisk of this build. The ROM zip installs the same thing, so you do not need to flash it separately.
+- `super_empty.img`: the empty layout of the dynamic partitions. A normal install does not need it. The ROM zip uses the same layout when it installs.
+
+## What was and was not checked
+
+Checked (on the PC):
+
+- The full build passed. This includes the SELinux policy checks (neverallow) and the symbol checks of the vendor libraries.
+- A separate check confirmed once more that every function the system-side vendor libraries use exists in the Android 17 libraries.
+- The ROM zip checks that the device is cepheus before it installs. It contains no Google apps.
+
+Checked (on the phone, 2026-12-04 to 12-11, one Mi 9):
+
+- 24.0-20261203 was installed from MIUI 12.5.1 Global (`V12.5.1.0.RFAMIXM`) following "First install" above. Flashing the three files with fastboot, the ROM sideload and the MindTheGapps sideload all succeeded.
+- The first boot reaches the setup screen.
+- Checked by hand on the phone: camera, sound, vibration.
+- Checked from the PC by reading logs and state: Wi-Fi connection, Bluetooth on, in-display fingerprint enrollment and unlock, NFC on, 4 camera sensors detected (11 camera IDs), about 40 sensors, GPU (Adreno 640) working, Google apps installed. There were no app or system crashes while the phone was on for more than 2 hours.
+- Recovery sideload update from 24.0-20261203 to 24.0-20261204: the data and Google apps stayed, and the SELinux denials of the wireless charging chip (`idt`) were gone.
+- Recovery sideload update from 24.0-20261204 to 24.0-20261206: the data and Google apps stayed, and the address of the list the Updates menu reads (`lineage.updater.uri`) was set.
+- Updates menu (OTA) update from 24.0-20261206 to 24.0-20261211: the phone's Updates menu found the new build, downloaded and installed it, and booted again. The data and Google apps stayed, and the new kernel (`b7d3da8d`) and security patch 2026-12-01 were applied. After the update, the PC confirmed that Wi-Fi, Bluetooth and NFC were on and that the cameras, sensors, fingerprint service and GPU were detected. There were no crashes and no kernel CFI errors.
+
+Not checked:
+
+- GPS location and wireless charging were not checked.
+- Calls and mobile data: with an SKT SIM in **slot 2**, the SIM was read normally, but the network refused registration because it did not accept the IMEI (`ILLEGAL_ME`). The same SIM worked in **slot 1** on MIUI. Slot 2 uses the second IMEI, and there are reports that Korean carriers handle the second IMEI of dual-SIM phones separately. In Korea, put the SIM in slot 1. A slot 1 test on this build has not been done yet.
+- Wireless display (Miracast): from 24.0-20261211 on, the vendor files of the official trees are used. It was not tested on the phone.
+
+## Additions on top of the official 24.0 trees
+
+From 24.0-20261211 on, this build uses the official lineage-24.0 trees and adds only the following:
+
+- An SELinux label for the power supply of the wireless charging chip (`idt`) (since 24.0-20261204). It lets the battery health service read this device.
+- The GSI AVB key lines removed from the fstab.
+- `lineage.updater.uri` set so that the Updates menu reads this repository's update list (`ota/cepheus.json`) (since 24.0-20261206).
+- An optional switch (`WITH_GMS`) to build GApps in. It is off for release builds.
+- One change for the build host (passing a memory setting to a build tool). It does not affect how the ROM works.
+
+Up to 24.0-20261206, the lineage-23.2 device trees were adapted to Android 17 by hand: the old libion implementation, configstore, fastbootd defaults, the libperfmgr namespace, SELinux rules for XiaomiParts, linking the Miracast vendor libraries and so on. Most of these changes are now in the official 24.0 trees, so they were dropped from 24.0-20261211 on.
+
+## Source
+
+Each release's `sources-*.zip` contains the source.
+
+- `patches/`: per repository, the patches on top of the base commit (`git format-patch`)
+  - `patches/README.txt` lists the number of patches and the base commit of each repository.
+  - The patches of the vendor file repositories leave out the binary contents. The changed binaries can be made again with the fixups (blob fixups) in the device tree's `extract-files.py`.
+  - The SHA-1 of the resulting files is pinned in `proprietary-files.txt`.
+- `pinned-manifest.xml`: a manifest that pins the base commit of every repository
+- `local-manifest-cepheus.xml`: the local manifest (device trees, kernel, vendor files)
+
+How to build:
+
+1. Get the LineageOS 24.0 source (`repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs`).
+2. Put the local manifest in `.repo/local_manifests/` and run `repo sync`. For the same commits, use `pinned-manifest.xml`.
+3. Apply the patches in each repository with `git am`.
+4. Build with `source build/envsetup.sh`, `lunch lineage_cepheus-cp2a-userdebug` and `m bacon`, in this order.
+
+### Kernel (GPL-2.0)
+
+- Source: the official LineageOS kernel https://github.com/LineageOS/android_kernel_xiaomi_sm8150 (lineage-24.0), used unmodified
+- Version: `4.14.357-openela-perf-gb7d3da8de605` (release 24.0-20261211, commit `b7d3da8d`, CFI on)
+  - Releases 24.0-20261203 to 24.0-20261206 use `4.14.357-openela-perf-gfa00de56d504` (commit `fa00de56`).
+- Config: `TARGET_KERNEL_CONFIG` of the sm8150 common tree plus `vendor/xiaomi/cepheus.config`
+- Full source: `kernel-xiaomi-sm8150-<commit>-<tag>.tar.xz` in each release
+
+To check which commit a tar.xz holds, run:
+
+```
+xz -dc kernel-xiaomi-sm8150-<commit>-<tag>.tar.xz | git get-tar-commit-id
+```
+
+---
+
+# 한국어 안내
+
+[English](#xiaomi-mi-9-cepheus-lineageos-240) | **한국어**
 
 샤오미 Mi 9(cepheus)용 **비공식 LineageOS 24.0(Android 17)** 빌드입니다. 빌드 파일은 이 저장소의 **Releases**에 있습니다.
 
