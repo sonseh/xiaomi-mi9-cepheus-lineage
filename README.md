@@ -4,7 +4,7 @@
 
 An **unofficial LineageOS 24.0 (Android 17)** build for the Xiaomi Mi 9 (cepheus). The build files are in this repository's **Releases**.
 
-Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Calls and mobile data are not confirmed yet.**
+Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Mobile data works with the SIM in slot 1. Phone calls are not confirmed yet.**
 
 LineageOS has never published official builds for the Mi 9. The Mi 9 is not in the official build list or the wiki. The LineageOS GitHub does have Mi 9 device trees, and a lineage-24.0 (Android 17) branch appeared in December 2026. From 24.0-20261211 on, this build uses the following official trees as they are and adds only a few things on top (see "Additions on top of the official 24.0 trees" below).
 
@@ -93,7 +93,7 @@ Updating from 24.0-20261206 to 24.0-20261211 this way kept the data and Google a
 
 - **On 24.0-20261204 and older, the Updates menu finds nothing.** These builds look at the official LineageOS servers, which have no Mi 9 builds. Install 24.0-20261206 or later by hand once, as described below.
 - You do not need to turn on **Update recovery** in the update settings. What it does when it is on was not tested.
-- The **Recent changes** button on the update screen opens the official LineageOS site, which shows a page saying there is no Mi 9. See this repository's Releases for the changes. The next build is planned to make this button open Releases.
+- From 24.0-20261212 on, the **Recent changes** button on the update screen opens this repository's Releases. On older builds it opens the official LineageOS site, which shows a page saying there is no Mi 9.
 
 ### Directly from recovery (adb sideload)
 
@@ -102,7 +102,17 @@ Updating from 24.0-20261206 to 24.0-20261211 this way kept the data and Google a
 3. Run `adb sideload lineage-24.0-<date>-UNOFFICIAL-cepheus.zip` on the PC.
 4. Tap **Reboot system now**.
 
-Updating from 24.0-20261203 to 24.0-20261204, and from 24.0-20261204 to 24.0-20261206, this way kept the data and Google apps (MindTheGapps).
+Updating from 24.0-20261203 to 24.0-20261204, from 24.0-20261204 to 24.0-20261206, and from 24.0-20261211 to 24.0-20261212 this way kept the data and Google apps (MindTheGapps).
+
+## Color temperature (LiveDisplay)
+
+From 24.0-20261212 on, **Settings → Display → LiveDisplay** has color temperature settings instead of Night Light.
+
+- **Display mode**: **Automatic** (day temperature during the day, night temperature after sunset, changing gradually around sunset and sunrise), **Off**, **Day** or **Night**
+- **Color temperature**: set the day and the night value, from 1000 K to 10000 K. The defaults are 6500 K for the day and 4800 K for the night. 6500 K leaves the colors unchanged, and lower values make the screen warmer.
+- **Color calibration** (red, green and blue) and **Reading mode** are on the same screen.
+
+Night Light is not available. LineageOS hides the LiveDisplay color temperature settings while Night Light exists, so this build turns Night Light off.
 
 ## Other attached files
 
@@ -117,7 +127,7 @@ Checked (on the PC):
 - A separate check confirmed once more that every function the system-side vendor libraries use exists in the Android 17 libraries.
 - The ROM zip checks that the device is cepheus before it installs. It contains no Google apps.
 
-Checked (on the phone, 2026-12-04 to 12-11, one Mi 9):
+Checked (on the phone, 2026-12-04 to 12-12, one Mi 9):
 
 - 24.0-20261203 was installed from MIUI 12.5.1 Global (`V12.5.1.0.RFAMIXM`) following "First install" above. Flashing the three files with fastboot, the ROM sideload and the MindTheGapps sideload all succeeded.
 - The first boot reaches the setup screen.
@@ -126,11 +136,12 @@ Checked (on the phone, 2026-12-04 to 12-11, one Mi 9):
 - Recovery sideload update from 24.0-20261203 to 24.0-20261204: the data and Google apps stayed, and the SELinux denials of the wireless charging chip (`idt`) were gone.
 - Recovery sideload update from 24.0-20261204 to 24.0-20261206: the data and Google apps stayed, and the address of the list the Updates menu reads (`lineage.updater.uri`) was set.
 - Updates menu (OTA) update from 24.0-20261206 to 24.0-20261211: the phone's Updates menu found the new build, downloaded and installed it, and booted again. The data and Google apps stayed, and the new kernel (`b7d3da8d`) and security patch 2026-12-01 were applied. After the update, the PC confirmed that Wi-Fi, Bluetooth and NFC were on and that the cameras, sensors, fingerprint service and GPU were detected. There were no crashes and no kernel CFI errors.
+- Recovery sideload update from 24.0-20261211 to 24.0-20261212, started from the PC: the data and Google apps stayed. Tested from the PC while nobody was at the phone: the LiveDisplay color temperature changed the screen's color correction (Night Light is gone), the Recent changes button points at Releases, Wi-Fi (scan, connection, internet), mobile data with the SIM in slot 1 (LTE, passed Android's internet check), Bluetooth off and on, NFC, vibration, screenshot and screen recording. There were no crashes and no kernel CFI errors. The camera was not opened this time: after a remote install the phone stays locked until someone enters the PIN.
 
 Not checked:
 
 - GPS location and wireless charging were not checked.
-- Calls and mobile data: with an SKT SIM in **slot 2**, the SIM was read normally, but the network refused registration because it did not accept the IMEI (`ILLEGAL_ME`). The same SIM worked in **slot 1** on MIUI. Slot 2 uses the second IMEI, and there are reports that Korean carriers handle the second IMEI of dual-SIM phones separately. In Korea, put the SIM in slot 1. A slot 1 test on this build has not been done yet.
+- Phone calls (including VoLTE) were not tested. Mobile data works with the SIM in **slot 1** (24.0-20261212). With an SKT SIM in **slot 2**, the SIM was read normally, but the network refused registration because it did not accept the IMEI (`ILLEGAL_ME`). Slot 2 uses the second IMEI, and there are reports that Korean carriers handle the second IMEI of dual-SIM phones separately. In Korea, put the SIM in slot 1.
 - Wireless display (Miracast): from 24.0-20261211 on, the vendor files of the official trees are used. It was not tested on the phone.
 
 ## Additions on top of the official 24.0 trees
@@ -140,6 +151,8 @@ From 24.0-20261211 on, this build uses the official lineage-24.0 trees and adds 
 - An SELinux label for the power supply of the wireless charging chip (`idt`) (since 24.0-20261204). It lets the battery health service read this device.
 - The GSI AVB key lines removed from the fstab.
 - `lineage.updater.uri` set so that the Updates menu reads this repository's update list (`ota/cepheus.json`) (since 24.0-20261206).
+- Night Light turned off so that the LiveDisplay color temperature settings show (since 24.0-20261212).
+- The **Recent changes** button of the Updates menu points at this repository's Releases (since 24.0-20261212).
 - An optional switch (`WITH_GMS`) to build GApps in. It is off for release builds.
 - One change for the build host (passing a memory setting to a build tool). It does not affect how the ROM works.
 
@@ -166,7 +179,7 @@ How to build:
 ### Kernel (GPL-2.0)
 
 - Source: the official LineageOS kernel https://github.com/LineageOS/android_kernel_xiaomi_sm8150 (lineage-24.0), used unmodified
-- Version: `4.14.357-openela-perf-gb7d3da8de605` (release 24.0-20261211, commit `b7d3da8d`, CFI on)
+- Version: `4.14.357-openela-perf-gb7d3da8de605` (releases 24.0-20261211 and 24.0-20261212, commit `b7d3da8d`, CFI on)
   - Releases 24.0-20261203 to 24.0-20261206 use `4.14.357-openela-perf-gfa00de56d504` (commit `fa00de56`).
 - Config: `TARGET_KERNEL_CONFIG` of the sm8150 common tree plus `vendor/xiaomi/cepheus.config`
 - Full source: `kernel-xiaomi-sm8150-<commit>-<tag>.tar.xz` in each release
@@ -185,7 +198,7 @@ xz -dc kernel-xiaomi-sm8150-<commit>-<tag>.tar.xz | git get-tar-commit-id
 
 샤오미 Mi 9(cepheus)용 **비공식 LineageOS 24.0(Android 17)** 빌드입니다. 빌드 파일은 이 저장소의 **Releases**에 있습니다.
 
-Mi 9 한 대(MIUI 12.5.1 글로벌에서 설치)에서 설치, 부팅, 주요 기능을 확인했습니다. 확인한 것과 확인하지 못한 것은 아래 "확인한 것과 확인하지 못한 것"에 적었습니다. **전화와 모바일 데이터는 아직 확인하지 못했습니다.**
+Mi 9 한 대(MIUI 12.5.1 글로벌에서 설치)에서 설치, 부팅, 주요 기능을 확인했습니다. 확인한 것과 확인하지 못한 것은 아래 "확인한 것과 확인하지 못한 것"에 적었습니다. **모바일 데이터는 SIM을 1번 자리에 넣었을 때 됩니다. 전화는 아직 확인하지 못했습니다.**
 
 LineageOS는 Mi 9 공식 빌드를 낸 적이 없습니다. 공식 빌드 목록과 위키에 Mi 9이 없습니다. 다만 LineageOS GitHub에는 Mi 9 기기 트리가 있고, 2026년 12월에 lineage-24.0(Android 17) 브랜치가 생겼습니다. 24.0-20261211부터 이 빌드는 다음 공식 트리를 그대로 쓰고, 그 위에 몇 가지만 더합니다(아래 "공식 24.0 트리 위에 더한 것").
 
@@ -274,7 +287,7 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 
 - **24.0-20261204 이하에서는 업데이트 메뉴가 아무것도 찾지 못합니다.** 이 빌드들은 LineageOS 공식 서버를 보는데, 그곳에는 Mi 9 빌드가 없습니다. 24.0-20261206 이상은 처음 한 번 아래 방법으로 직접 설치하세요.
 - 업데이트 설정의 **복구 모드 업데이트(Update recovery)**는 켜지 않아도 됩니다. 켰을 때의 동작은 확인하지 않았습니다.
-- 업데이트 화면의 **Recent changes**(변경 내역) 버튼은 LineageOS 공식 사이트를 열어, Mi 9이 없다는 페이지가 뜹니다. 변경 내역은 이 저장소의 Releases를 보세요. 다음 빌드에서 이 버튼이 Releases를 열도록 고칠 예정입니다.
+- 24.0-20261212부터 업데이트 화면의 **Recent changes**(변경 내역) 버튼이 이 저장소의 Releases를 엽니다. 그 전 빌드에서는 LineageOS 공식 사이트를 열어, Mi 9이 없다는 페이지가 뜹니다.
 
 ### 리커버리에서 직접(adb sideload)
 
@@ -283,7 +296,17 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 3. PC에서 `adb sideload lineage-24.0-<날짜>-UNOFFICIAL-cepheus.zip`을 실행합니다.
 4. **Reboot system now**를 누릅니다.
 
-24.0-20261203에서 24.0-20261204로, 24.0-20261204에서 24.0-20261206으로 이 방법으로 올려, 데이터와 Google 앱(MindTheGapps)이 그대로 남는 것을 확인했습니다.
+24.0-20261203에서 24.0-20261204로, 24.0-20261204에서 24.0-20261206으로, 24.0-20261211에서 24.0-20261212로 이 방법으로 올려, 데이터와 Google 앱(MindTheGapps)이 그대로 남는 것을 확인했습니다.
+
+## 색 온도(LiveDisplay)
+
+24.0-20261212부터 **설정 → 디스플레이 → LiveDisplay**에 야간 조명 대신 색 온도 설정이 있습니다.
+
+- **화면 모드**: **자동**(낮에는 주간 색 온도, 해가 진 뒤에는 야간 색 온도, 해 질 녘과 해 뜰 녘에는 천천히 바뀜), **끔**, **주간**, **야간**
+- **색 온도**: 주간과 야간 값을 1000K에서 10000K 사이로 정합니다. 기본값은 주간 6500K, 야간 4800K입니다. 6500K는 색을 바꾸지 않고, 값을 낮출수록 화면이 따뜻해집니다.
+- 같은 화면에 **색상 보정**(빨강·초록·파랑)과 **독서 모드**도 있습니다.
+
+야간 조명은 쓸 수 없습니다. LineageOS는 야간 조명이 있으면 LiveDisplay 색 온도 설정을 숨기므로, 이 빌드는 야간 조명을 껐습니다.
 
 ## 그 밖의 첨부 파일
 
@@ -298,7 +321,7 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 - 시스템 쪽 제조사 라이브러리가 쓰는 함수가 Android 17 라이브러리에 모두 있는지 따로 한 번 더 검사했습니다.
 - ROM zip은 기기가 cepheus인지 확인한 뒤 설치합니다. Google 앱이 들어 있지 않습니다.
 
-확인한 것(폰에서, 2026-12-04~11, Mi 9 한 대):
+확인한 것(폰에서, 2026-12-04~12, Mi 9 한 대):
 
 - MIUI 12.5.1 글로벌(`V12.5.1.0.RFAMIXM`)에서 위 "처음 설치" 순서대로 24.0-20261203을 설치했습니다. fastboot로 넣은 세 파일, ROM sideload, MindTheGapps sideload가 모두 성공했습니다.
 - 첫 부팅이 설정 화면까지 됩니다.
@@ -307,11 +330,12 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 - 24.0-20261203에서 24.0-20261204로 리커버리 sideload 업데이트: 데이터와 Google 앱이 그대로 남고, 무선 충전 칩(`idt`)의 SELinux 거부 기록이 사라진 것을 확인했습니다.
 - 24.0-20261204에서 24.0-20261206으로 리커버리 sideload 업데이트: 데이터와 Google 앱이 그대로 남고, 업데이트 메뉴가 읽을 목록 주소(`lineage.updater.uri`)가 들어간 것을 확인했습니다.
 - 24.0-20261206에서 24.0-20261211로 업데이트 메뉴(OTA) 업데이트: 폰의 업데이트 메뉴가 새 빌드를 찾아 내려받고 설치한 뒤 다시 부팅했습니다. 데이터와 Google 앱이 그대로 남고, 새 커널(`b7d3da8d`)과 보안 패치 2026-12-01이 적용된 것을 확인했습니다. 업데이트 뒤 Wi-Fi, 블루투스, NFC가 켜져 있고 카메라, 센서, 지문 서비스, GPU가 인식되는 것을 PC에서 확인했습니다. 크래시와 커널 CFI 오류는 없었습니다.
+- 24.0-20261211에서 24.0-20261212로 PC에서 시작한 리커버리 sideload 업데이트: 데이터와 Google 앱이 그대로 남았습니다. 폰 앞에 아무도 없는 상태에서 PC로 시험한 것: LiveDisplay 색 온도에 따라 화면 색 보정이 바뀜(야간 조명은 사라짐), 변경 내역 버튼이 Releases를 가리킴, Wi-Fi(검색, 연결, 인터넷), SIM 1번 자리의 모바일 데이터(LTE, Android의 인터넷 확인 통과), 블루투스 끄고 켜기, NFC, 진동, 화면 캡처와 화면 녹화. 크래시와 커널 CFI 오류는 없었습니다. 원격으로 설치하면 누군가 PIN을 넣을 때까지 폰이 잠겨 있어서, 이번에는 카메라를 열어 보지 못했습니다.
 
 확인하지 못한 것:
 
 - GPS 위치와 무선 충전은 확인하지 못했습니다.
-- 전화와 모바일 데이터: SKT 망 SIM을 **2번 자리**에 넣었을 때, SIM은 정상으로 읽혔지만 망이 IMEI를 받지 않는다는 사유(`ILLEGAL_ME`)로 등록을 거부했습니다. 같은 SIM은 MIUI에서 **1번 자리**에 넣어 썼을 때 됐습니다. 2번 자리는 두 번째 IMEI를 쓰는데, 국내 통신사가 듀얼심 폰의 두 번째 IMEI를 따로 관리한다는 사례가 있습니다. 국내에서는 SIM을 1번 자리에 넣으세요. 이 빌드에서 1번 자리로 하는 시험은 아직 하지 못했습니다.
+- 전화(VoLTE 포함)는 시험하지 않았습니다. 모바일 데이터는 SIM을 **1번 자리**에 넣었을 때 됩니다(24.0-20261212). SKT 망 SIM을 **2번 자리**에 넣었을 때는 SIM은 정상으로 읽혔지만 망이 IMEI를 받지 않는다는 사유(`ILLEGAL_ME`)로 등록을 거부했습니다. 2번 자리는 두 번째 IMEI를 쓰는데, 국내 통신사가 듀얼심 폰의 두 번째 IMEI를 따로 관리한다는 사례가 있습니다. 국내에서는 SIM을 1번 자리에 넣으세요.
 - 무선 화면 전송(Miracast): 24.0-20261211부터 공식 트리의 제조사 파일을 씁니다. 실제 동작은 확인하지 않았습니다.
 
 ## 공식 24.0 트리 위에 더한 것
@@ -321,6 +345,8 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 - 무선 충전 칩(`idt`) 전원 장치에 SELinux 라벨을 붙였습니다(24.0-20261204부터). 배터리 상태 서비스가 이 장치를 읽을 수 있게 됩니다.
 - fstab에서 GSI AVB 키 줄을 지웠습니다.
 - 업데이트 메뉴가 이 저장소의 업데이트 목록(`ota/cepheus.json`)을 읽도록 `lineage.updater.uri`를 지정했습니다(24.0-20261206부터).
+- LiveDisplay 색 온도 설정이 보이도록 야간 조명을 껐습니다(24.0-20261212부터).
+- 업데이트 메뉴의 **Recent changes**(변경 내역) 버튼이 이 저장소의 Releases를 가리키게 했습니다(24.0-20261212부터).
 - GApps를 함께 빌드할 수 있는 선택 항목(`WITH_GMS`)을 넣었습니다. 릴리스 빌드에서는 끕니다.
 - 빌드 호스트용 수정 하나(빌드 도구의 메모리 설정 전달)가 있습니다. ROM 동작과는 관계없습니다.
 
@@ -347,7 +373,7 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 ### 커널 (GPL-2.0)
 
 - 소스: 공식 LineageOS 커널 https://github.com/LineageOS/android_kernel_xiaomi_sm8150 (lineage-24.0), 수정 없이 사용
-- 버전: `4.14.357-openela-perf-gb7d3da8de605` (24.0-20261211 릴리스, 커밋 `b7d3da8d`, CFI 켜짐)
+- 버전: `4.14.357-openela-perf-gb7d3da8de605` (24.0-20261211, 24.0-20261212 릴리스, 커밋 `b7d3da8d`, CFI 켜짐)
   - 24.0-20261203~24.0-20261206 릴리스는 `4.14.357-openela-perf-gfa00de56d504`(커밋 `fa00de56`)입니다.
 - 설정: sm8150 공통 트리의 `TARGET_KERNEL_CONFIG`에 `vendor/xiaomi/cepheus.config`를 더한 것
 - 전체 소스: 각 릴리스의 `kernel-xiaomi-sm8150-<커밋>-<태그>.tar.xz`
