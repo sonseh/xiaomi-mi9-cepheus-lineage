@@ -4,7 +4,7 @@
 
 An **unofficial LineageOS 24.0 (Android 17)** build for the Xiaomi Mi 9 (cepheus). The build files are in this repository's **Releases**.
 
-Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Mobile data works with the SIM in slot 1. Phone calls are not confirmed yet.**
+Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Phone calls and mobile data work with the SIM in slot 1.**
 
 LineageOS has never published official builds for the Mi 9. The Mi 9 is not in the official build list or the wiki. The LineageOS GitHub does have Mi 9 device trees, and a lineage-24.0 (Android 17) branch appeared in December 2026. From 24.0-20261211 on, this build uses the following official trees as they are and adds only a few things on top (see "Additions on top of the official 24.0 trees" below).
 
@@ -137,11 +137,12 @@ Checked (on the phone, 2026-12-04 to 12-12, one Mi 9):
 - Recovery sideload update from 24.0-20261204 to 24.0-20261206: the data and Google apps stayed, and the address of the list the Updates menu reads (`lineage.updater.uri`) was set.
 - Updates menu (OTA) update from 24.0-20261206 to 24.0-20261211: the phone's Updates menu found the new build, downloaded and installed it, and booted again. The data and Google apps stayed, and the new kernel (`b7d3da8d`) and security patch 2026-12-01 were applied. After the update, the PC confirmed that Wi-Fi, Bluetooth and NFC were on and that the cameras, sensors, fingerprint service and GPU were detected. There were no crashes and no kernel CFI errors.
 - Recovery sideload update from 24.0-20261211 to 24.0-20261212, started from the PC: the data and Google apps stayed. Tested from the PC while nobody was at the phone: the LiveDisplay color temperature changed the screen's color correction (Night Light is gone), the Recent changes button points at Releases, Wi-Fi (scan, connection, internet), mobile data with the SIM in slot 1 (LTE, passed Android's internet check), Bluetooth off and on, NFC, vibration, screenshot and screen recording. There were no crashes and no kernel CFI errors. After the phone was unlocked, the back camera with the lens buttons (.7, 1×, 2), the front camera and the video mode preview opened without errors.
+- Phone call on 24.0-20261212 with the SIM in slot 1: a test call made on the phone worked.
 
 Not checked:
 
 - GPS location and wireless charging were not checked.
-- Phone calls (including VoLTE) were not tested. Mobile data works with the SIM in **slot 1** (24.0-20261212). With an SKT SIM in **slot 2**, the SIM was read normally, but the network refused registration because it did not accept the IMEI (`ILLEGAL_ME`). Slot 2 uses the second IMEI, and there are reports that Korean carriers handle the second IMEI of dual-SIM phones separately. In Korea, put the SIM in slot 1.
+- Whether calls use VoLTE was not checked. Calls and mobile data work with the SIM in **slot 1** (24.0-20261212). With an SKT SIM in **slot 2**, the SIM was read normally, but the network refused registration because it did not accept the IMEI (`ILLEGAL_ME`). Slot 2 uses the second IMEI, and there are reports that Korean carriers handle the second IMEI of dual-SIM phones separately. In Korea, put the SIM in slot 1.
 - Wireless display (Miracast): from 24.0-20261211 on, the vendor files of the official trees are used. It was not tested on the phone.
 
 ## Additions on top of the official 24.0 trees
@@ -198,7 +199,7 @@ xz -dc kernel-xiaomi-sm8150-<commit>-<tag>.tar.xz | git get-tar-commit-id
 
 샤오미 Mi 9(cepheus)용 **비공식 LineageOS 24.0(Android 17)** 빌드입니다. 빌드 파일은 이 저장소의 **Releases**에 있습니다.
 
-Mi 9 한 대(MIUI 12.5.1 글로벌에서 설치)에서 설치, 부팅, 주요 기능을 확인했습니다. 확인한 것과 확인하지 못한 것은 아래 "확인한 것과 확인하지 못한 것"에 적었습니다. **모바일 데이터는 SIM을 1번 자리에 넣었을 때 됩니다. 전화는 아직 확인하지 못했습니다.**
+Mi 9 한 대(MIUI 12.5.1 글로벌에서 설치)에서 설치, 부팅, 주요 기능을 확인했습니다. 확인한 것과 확인하지 못한 것은 아래 "확인한 것과 확인하지 못한 것"에 적었습니다. **SIM을 1번 자리에 넣으면 전화와 모바일 데이터가 됩니다.**
 
 LineageOS는 Mi 9 공식 빌드를 낸 적이 없습니다. 공식 빌드 목록과 위키에 Mi 9이 없습니다. 다만 LineageOS GitHub에는 Mi 9 기기 트리가 있고, 2026년 12월에 lineage-24.0(Android 17) 브랜치가 생겼습니다. 24.0-20261211부터 이 빌드는 다음 공식 트리를 그대로 쓰고, 그 위에 몇 가지만 더합니다(아래 "공식 24.0 트리 위에 더한 것").
 
@@ -331,11 +332,12 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 - 24.0-20261204에서 24.0-20261206으로 리커버리 sideload 업데이트: 데이터와 Google 앱이 그대로 남고, 업데이트 메뉴가 읽을 목록 주소(`lineage.updater.uri`)가 들어간 것을 확인했습니다.
 - 24.0-20261206에서 24.0-20261211로 업데이트 메뉴(OTA) 업데이트: 폰의 업데이트 메뉴가 새 빌드를 찾아 내려받고 설치한 뒤 다시 부팅했습니다. 데이터와 Google 앱이 그대로 남고, 새 커널(`b7d3da8d`)과 보안 패치 2026-12-01이 적용된 것을 확인했습니다. 업데이트 뒤 Wi-Fi, 블루투스, NFC가 켜져 있고 카메라, 센서, 지문 서비스, GPU가 인식되는 것을 PC에서 확인했습니다. 크래시와 커널 CFI 오류는 없었습니다.
 - 24.0-20261211에서 24.0-20261212로 PC에서 시작한 리커버리 sideload 업데이트: 데이터와 Google 앱이 그대로 남았습니다. 폰 앞에 아무도 없는 상태에서 PC로 시험한 것: LiveDisplay 색 온도에 따라 화면 색 보정이 바뀜(야간 조명은 사라짐), 변경 내역 버튼이 Releases를 가리킴, Wi-Fi(검색, 연결, 인터넷), SIM 1번 자리의 모바일 데이터(LTE, Android의 인터넷 확인 통과), 블루투스 끄고 켜기, NFC, 진동, 화면 캡처와 화면 녹화. 크래시와 커널 CFI 오류는 없었습니다. 폰 잠금을 푼 뒤 후면 카메라와 렌즈 버튼(.7, 1×, 2), 전면 카메라, 동영상 모드 미리보기가 오류 없이 열렸습니다.
+- 24.0-20261212에서 SIM을 1번 자리에 넣고 폰에서 직접 건 시험 전화가 됐습니다.
 
 확인하지 못한 것:
 
 - GPS 위치와 무선 충전은 확인하지 못했습니다.
-- 전화(VoLTE 포함)는 시험하지 않았습니다. 모바일 데이터는 SIM을 **1번 자리**에 넣었을 때 됩니다(24.0-20261212). SKT 망 SIM을 **2번 자리**에 넣었을 때는 SIM은 정상으로 읽혔지만 망이 IMEI를 받지 않는다는 사유(`ILLEGAL_ME`)로 등록을 거부했습니다. 2번 자리는 두 번째 IMEI를 쓰는데, 국내 통신사가 듀얼심 폰의 두 번째 IMEI를 따로 관리한다는 사례가 있습니다. 국내에서는 SIM을 1번 자리에 넣으세요.
+- 전화가 VoLTE로 걸리는지는 확인하지 않았습니다. 전화와 모바일 데이터는 SIM을 **1번 자리**에 넣었을 때 됩니다(24.0-20261212). SKT 망 SIM을 **2번 자리**에 넣었을 때는 SIM은 정상으로 읽혔지만 망이 IMEI를 받지 않는다는 사유(`ILLEGAL_ME`)로 등록을 거부했습니다. 2번 자리는 두 번째 IMEI를 쓰는데, 국내 통신사가 듀얼심 폰의 두 번째 IMEI를 따로 관리한다는 사례가 있습니다. 국내에서는 SIM을 1번 자리에 넣으세요.
 - 무선 화면 전송(Miracast): 24.0-20261211부터 공식 트리의 제조사 파일을 씁니다. 실제 동작은 확인하지 않았습니다.
 
 ## 공식 24.0 트리 위에 더한 것
