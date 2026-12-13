@@ -4,7 +4,7 @@
 
 An **unofficial LineageOS 24.0 (Android 17)** build for the Xiaomi Mi 9 (cepheus). The build files are in this repository's **Releases**.
 
-Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Phone calls and mobile data work with the SIM in slot 1.**
+Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Phone calls and mobile data work with the SIM in slot 1.** On SKT, VoLTE does not register (the carrier refuses it), so calls go over 3G.
 
 LineageOS has never published official builds for the Mi 9. The Mi 9 is not in the official build list or the wiki. The LineageOS GitHub does have Mi 9 device trees, and a lineage-24.0 (Android 17) branch appeared in December 2026. From 24.0-20261211 on, this build uses the following official trees as they are and adds only a few things on top (see "Additions on top of the official 24.0 trees" below).
 
@@ -142,7 +142,8 @@ Checked (on the phone, 2026-12-04 to 12-12, one Mi 9):
 Not checked:
 
 - GPS location and wireless charging were not checked.
-- Whether calls use VoLTE was not checked. Calls and mobile data work with the SIM in **slot 1** (24.0-20261212). With an SKT SIM in **slot 2**, the SIM was read normally, but the network refused registration because it did not accept the IMEI (`ILLEGAL_ME`). Slot 2 uses the second IMEI, and there are reports that Korean carriers handle the second IMEI of dual-SIM phones separately. In Korea, put the SIM in slot 1.
+- **VoLTE does not register on SKT, so calls go over 3G.** Checked with a modem log on 24.0-20261212: the phone opens the IMS data connection, reads its identities from the SIM (ISIM) and sends the VoLTE registration, but SKT's IMS server refuses it at once with `403 Forbidden` (`CX-DIAMETER RESULT ERROR`, cause 3201). That error comes from the carrier's subscriber database, so it points to the line's VoLTE setup at SKT rather than to the ROM. The same SIM had VoLTE on MIUI before, so why SKT refuses it now is not known yet. After a refusal the modem does not try again until the phone restarts. On SKT, you can ask the carrier about this error. Reports from other carriers are welcome.
+- Calls and mobile data work with the SIM in **slot 1** (24.0-20261212). With an SKT SIM in **slot 2**, the SIM was read normally, but the network refused registration because it did not accept the IMEI (`ILLEGAL_ME`). Slot 2 uses the second IMEI, and there are reports that Korean carriers handle the second IMEI of dual-SIM phones separately. In Korea, put the SIM in slot 1.
 - Wireless display (Miracast): from 24.0-20261211 on, the vendor files of the official trees are used. It was not tested on the phone.
 
 ## Additions on top of the official 24.0 trees
@@ -199,7 +200,7 @@ xz -dc kernel-xiaomi-sm8150-<commit>-<tag>.tar.xz | git get-tar-commit-id
 
 샤오미 Mi 9(cepheus)용 **비공식 LineageOS 24.0(Android 17)** 빌드입니다. 빌드 파일은 이 저장소의 **Releases**에 있습니다.
 
-Mi 9 한 대(MIUI 12.5.1 글로벌에서 설치)에서 설치, 부팅, 주요 기능을 확인했습니다. 확인한 것과 확인하지 못한 것은 아래 "확인한 것과 확인하지 못한 것"에 적었습니다. **SIM을 1번 자리에 넣으면 전화와 모바일 데이터가 됩니다.**
+Mi 9 한 대(MIUI 12.5.1 글로벌에서 설치)에서 설치, 부팅, 주요 기능을 확인했습니다. 확인한 것과 확인하지 못한 것은 아래 "확인한 것과 확인하지 못한 것"에 적었습니다. **SIM을 1번 자리에 넣으면 전화와 모바일 데이터가 됩니다.** SKT에서는 VoLTE 등록이 거절되어 전화는 3G로 걸립니다.
 
 LineageOS는 Mi 9 공식 빌드를 낸 적이 없습니다. 공식 빌드 목록과 위키에 Mi 9이 없습니다. 다만 LineageOS GitHub에는 Mi 9 기기 트리가 있고, 2026년 12월에 lineage-24.0(Android 17) 브랜치가 생겼습니다. 24.0-20261211부터 이 빌드는 다음 공식 트리를 그대로 쓰고, 그 위에 몇 가지만 더합니다(아래 "공식 24.0 트리 위에 더한 것").
 
@@ -337,7 +338,8 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 확인하지 못한 것:
 
 - GPS 위치와 무선 충전은 확인하지 못했습니다.
-- 전화가 VoLTE로 걸리는지는 확인하지 않았습니다. 전화와 모바일 데이터는 SIM을 **1번 자리**에 넣었을 때 됩니다(24.0-20261212). SKT 망 SIM을 **2번 자리**에 넣었을 때는 SIM은 정상으로 읽혔지만 망이 IMEI를 받지 않는다는 사유(`ILLEGAL_ME`)로 등록을 거부했습니다. 2번 자리는 두 번째 IMEI를 쓰는데, 국내 통신사가 듀얼심 폰의 두 번째 IMEI를 따로 관리한다는 사례가 있습니다. 국내에서는 SIM을 1번 자리에 넣으세요.
+- **SKT에서는 VoLTE 등록이 되지 않아 전화가 3G로 걸립니다.** 24.0-20261212에서 모뎀 로그로 확인했습니다. 폰은 IMS 데이터 연결을 열고 SIM(ISIM)에서 신원 정보를 읽어 VoLTE 등록을 보내지만, SKT IMS 서버가 곧바로 `403 Forbidden`(`CX-DIAMETER RESULT ERROR`, cause 3201)으로 거절합니다. 이 오류는 통신사 가입자 DB에서 나오므로, ROM보다는 SKT 쪽 회선의 VoLTE 설정 문제로 보입니다. 같은 SIM이 예전에 MIUI에서는 VoLTE가 됐기 때문에, 지금 SKT가 왜 거절하는지는 아직 모릅니다. 거절을 받은 뒤 모뎀은 폰을 다시 켤 때까지 재시도하지 않습니다. SKT를 쓰신다면 이 오류로 통신사에 문의해 볼 수 있습니다. 다른 통신사에서의 결과도 알려 주세요.
+- 전화와 모바일 데이터는 SIM을 **1번 자리**에 넣었을 때 됩니다(24.0-20261212). SKT 망 SIM을 **2번 자리**에 넣었을 때는 SIM은 정상으로 읽혔지만 망이 IMEI를 받지 않는다는 사유(`ILLEGAL_ME`)로 등록을 거부했습니다. 2번 자리는 두 번째 IMEI를 쓰는데, 국내 통신사가 듀얼심 폰의 두 번째 IMEI를 따로 관리한다는 사례가 있습니다. 국내에서는 SIM을 1번 자리에 넣으세요.
 - 무선 화면 전송(Miracast): 24.0-20261211부터 공식 트리의 제조사 파일을 씁니다. 실제 동작은 확인하지 않았습니다.
 
 ## 공식 24.0 트리 위에 더한 것
