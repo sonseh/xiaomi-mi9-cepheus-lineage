@@ -2,11 +2,19 @@
 
 **English** | [한국어](#한국어-안내)
 
+> [!IMPORTANT]
+> **Official LineageOS builds for the Mi 9 are now available.** Since 12 December 2026, LineageOS publishes official LineageOS 24.0 builds for the Mi 9 (cepheus), maintained by armdebug. Please use the official builds:
+>
+> - Downloads: https://download.lineageos.org/devices/cepheus/builds
+> - Install guide: https://wiki.lineageos.org/devices/cepheus/install/
+>
+> This unofficial build is not related to the official one. Moving from this build to the official one is a clean install that erases all data on the phone, as described in the official install guide. The Updates menu of this build does not offer official builds.
+
 An **unofficial LineageOS 24.0 (Android 17)** build for the Xiaomi Mi 9 (cepheus). The build files are in this repository's **Releases**.
 
 Installation, boot and the main features were checked on one Mi 9, installed from MIUI 12.5.1 Global. What was and was not checked is listed under "What was and was not checked" below. **Phone calls and mobile data work with the SIM in slot 1.** On SKT, VoLTE does not register (the carrier refuses it), so calls go over 3G.
 
-LineageOS has never published official builds for the Mi 9. The Mi 9 is not in the official build list or the wiki. The LineageOS GitHub does have Mi 9 device trees, and a lineage-24.0 (Android 17) branch appeared in December 2026. From 24.0-20261211 on, this build uses the following official trees as they are and adds only a few things on top (see "Additions on top of the official 24.0 trees" below).
+Until 12 December 2026, LineageOS had no official builds for the Mi 9. The LineageOS GitHub does have Mi 9 device trees, and a lineage-24.0 (Android 17) branch appeared in December 2026. From 24.0-20261211 on, this build uses the following official trees as they are and adds only a few things on top (see "Additions on top of the official 24.0 trees" below).
 
 - The Mi 9 device tree and the sm8150 common tree on the LineageOS GitHub (lineage-24.0)
 - The kernel (lineage-24.0)
@@ -91,9 +99,9 @@ From 24.0-20261206 on you can update right on the phone. The phone's Updates men
 
 Updating from 24.0-20261206 to 24.0-20261211 this way kept the data and Google apps (MindTheGapps).
 
-- **On 24.0-20261204 and older, the Updates menu finds nothing.** These builds look at the official LineageOS servers, which have no Mi 9 builds. Install 24.0-20261206 or later by hand once, as described below.
+- **On 24.0-20261204 and older, the Updates menu does not find this repository's builds.** These builds look at the official LineageOS servers. Install 24.0-20261206 or later by hand once, as described below.
 - You do not need to turn on **Update recovery** in the update settings. What it does when it is on was not tested.
-- From 24.0-20261212 on, the **Recent changes** button on the update screen opens this repository's Releases. On older builds it opens the official LineageOS site, which shows a page saying there is no Mi 9.
+- From 24.0-20261212 on, the **Recent changes** button on the update screen opens this repository's Releases. On older builds it opens the official LineageOS site.
 
 ### Directly from recovery (adb sideload)
 
@@ -198,11 +206,19 @@ xz -dc kernel-xiaomi-sm8150-<commit>-<tag>.tar.xz | git get-tar-commit-id
 
 [English](#xiaomi-mi-9-cepheus-lineageos-240) | **한국어**
 
+> [!IMPORTANT]
+> **이제 LineageOS 공식 Mi 9 빌드가 나옵니다.** 2026년 12월 12일부터 LineageOS가 Mi 9(cepheus)용 공식 LineageOS 24.0 빌드를 내고 있습니다(관리자 armdebug). 공식 빌드를 쓰시길 권합니다.
+>
+> - 다운로드: https://download.lineageos.org/devices/cepheus/builds
+> - 설치 방법: https://wiki.lineageos.org/devices/cepheus/install/
+>
+> 이 비공식 빌드는 공식 빌드와 관계가 없습니다. 이 빌드에서 공식 빌드로 바꾸려면 공식 설치 방법대로 새로 설치해야 하고, 이때 폰의 데이터가 모두 지워집니다. 이 빌드의 업데이트 메뉴로는 공식 빌드를 받을 수 없습니다.
+
 샤오미 Mi 9(cepheus)용 **비공식 LineageOS 24.0(Android 17)** 빌드입니다. 빌드 파일은 이 저장소의 **Releases**에 있습니다.
 
 Mi 9 한 대(MIUI 12.5.1 글로벌에서 설치)에서 설치, 부팅, 주요 기능을 확인했습니다. 확인한 것과 확인하지 못한 것은 아래 "확인한 것과 확인하지 못한 것"에 적었습니다. **SIM을 1번 자리에 넣으면 전화와 모바일 데이터가 됩니다.** SKT에서는 VoLTE 등록이 거절되어 전화는 3G로 걸립니다.
 
-LineageOS는 Mi 9 공식 빌드를 낸 적이 없습니다. 공식 빌드 목록과 위키에 Mi 9이 없습니다. 다만 LineageOS GitHub에는 Mi 9 기기 트리가 있고, 2026년 12월에 lineage-24.0(Android 17) 브랜치가 생겼습니다. 24.0-20261211부터 이 빌드는 다음 공식 트리를 그대로 쓰고, 그 위에 몇 가지만 더합니다(아래 "공식 24.0 트리 위에 더한 것").
+2026년 12월 12일 전까지는 LineageOS에 Mi 9 공식 빌드가 없었습니다. LineageOS GitHub에는 Mi 9 기기 트리가 있고, 2026년 12월에 lineage-24.0(Android 17) 브랜치가 생겼습니다. 24.0-20261211부터 이 빌드는 다음 공식 트리를 그대로 쓰고, 그 위에 몇 가지만 더합니다(아래 "공식 24.0 트리 위에 더한 것").
 
 - LineageOS GitHub의 Mi 9 기기 트리와 sm8150 공통 트리(lineage-24.0)
 - 커널(lineage-24.0)
@@ -287,9 +303,9 @@ GApps는 반드시 첫 부팅 전에 넣어야 합니다. GApps 없이 한 번 �
 
 24.0-20261206에서 24.0-20261211로 이 방법으로 올려, 데이터와 Google 앱(MindTheGapps)이 그대로 남는 것을 확인했습니다.
 
-- **24.0-20261204 이하에서는 업데이트 메뉴가 아무것도 찾지 못합니다.** 이 빌드들은 LineageOS 공식 서버를 보는데, 그곳에는 Mi 9 빌드가 없습니다. 24.0-20261206 이상은 처음 한 번 아래 방법으로 직접 설치하세요.
+- **24.0-20261204 이하에서는 업데이트 메뉴가 이 저장소의 빌드를 찾지 못합니다.** 이 빌드들은 LineageOS 공식 서버를 봅니다. 24.0-20261206 이상은 처음 한 번 아래 방법으로 직접 설치하세요.
 - 업데이트 설정의 **복구 모드 업데이트(Update recovery)**는 켜지 않아도 됩니다. 켰을 때의 동작은 확인하지 않았습니다.
-- 24.0-20261212부터 업데이트 화면의 **Recent changes**(변경 내역) 버튼이 이 저장소의 Releases를 엽니다. 그 전 빌드에서는 LineageOS 공식 사이트를 열어, Mi 9이 없다는 페이지가 뜹니다.
+- 24.0-20261212부터 업데이트 화면의 **Recent changes**(변경 내역) 버튼이 이 저장소의 Releases를 엽니다. 그 전 빌드에서는 LineageOS 공식 사이트를 엽니다.
 
 ### 리커버리에서 직접(adb sideload)
 
